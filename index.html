@@ -9,7 +9,6 @@
 
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Omi%20Colors%22%2C%22short_name%22%3A%22OmiColors%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231A0B2E%22%2C%22theme_color%22%3A%22%231A0B2E%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22logo.jpg%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
     
-    <!-- Nuevas tipografías: Playball (títulos) y Poppins (textos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -31,24 +30,21 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
-        /* ==========================================
-           NUEVA PALETA DE COLORES (EXTRAÍDA DEL LOGO)
-           ========================================== */
         :root {
-            --primary: #8B1C8F;       /* Magenta profundo */
+            --primary: #8B1C8F;
             --primary-dark: #5E115F;  
-            --primary-light: #E6399B; /* Fucsia vibrante */
-            --accent: #00B4D8;        /* Azul Aqua / Turquesa */
+            --primary-light: #E6399B; 
+            --accent: #00B4D8;        
             --accent-dark: #0077B6;   
-            --gold: #F4C27A;          /* Dorado perla (corona) */
+            --gold: #F4C27A;          
             --success: #06D6A0;       
             --danger: #EF476F;        
             --warning: #FFD166;       
             --info: #118AB2;          
-            --bg: #FAF5F9;            /* Fondo rosado muy suave */
+            --bg: #FAF5F9;            
             --card: #FFFFFF;
             --border: #EED7E6;
-            --text: #2B1B3D;          /* Morado muy oscuro casi negro */
+            --text: #2B1B3D;          
             --text-light: #7A6890;
             --shadow: 0 8px 25px rgba(139, 28, 143, 0.08);
         }
@@ -185,7 +181,6 @@
         .finance-card .amount { font-size: 28px; font-weight: 700; margin: 5px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         .finance-card .sub { font-size: 12px; opacity: 0.9; font-weight: 500; }
         
-        /* Colores Financieros */
         .fc-inv { background: linear-gradient(135deg, #FF9A9E, #FECFEF); color: #8B1C8F; }
         .fc-inv::after { display: none; }
         .fc-ing { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
@@ -326,6 +321,7 @@
                 <button class="tab" data-tab="devoluciones">🔄 Devoluciones</button>
                 <button class="tab" data-tab="clientes">👥 Clientes</button>
                 <button class="tab" data-tab="finanzas">💰 Finanzas</button>
+                <button class="tab" data-tab="cierre">💵 Cierre de Caja</button>
                 <button class="tab" data-tab="estadisticas">📊 Estadísticas</button>
                 <button class="tab" data-tab="reposicion">⚠️ Reposición</button>
                 <button class="tab" data-tab="movimientos">📜 Movimientos</button>
@@ -411,11 +407,25 @@
         <!-- FINANZAS -->
         <div id="finanzas" class="tab-content">
             <div class="grid-cards">
-                <div class="finance-card fc-inv"><h3>💰 Inversión</h3><div class="amount" id="finInversion">0.00 $</div><div class="sub" id="finInversionBs">0 Bs</div></div>
-                <div class="finance-card fc-ing"><h3>💵 Ingresos</h3><div class="amount" id="finIngresos">0.00 $</div><div class="sub" id="finIngresosBs">0 Bs</div></div>
-                <div class="finance-card fc-gas"><h3>🧾 Gastos</h3><div class="amount" id="finGastos">0.00 $</div><div class="sub" id="finGastosBs">0 Bs</div></div>
-                <div class="finance-card fc-gan" id="finGananciaCard"><h3>📈 Ganancia Neta</h3><div class="amount" id="finGanancia">0.00 $</div><div class="sub" id="finGananciaBs">0 Bs</div></div>
+                <div class="finance-card fc-inv"><h3>💰 Inversión Total</h3><div class="amount" id="finInversion">0.00 $</div><div class="sub" id="finInversionBs">0 Bs</div></div>
+                <div class="finance-card fc-ing"><h3>💵 Ingresos en Caja</h3><div class="amount" id="finIngresos">0.00 $</div><div class="sub" id="finIngresosBs">0 Bs</div></div>
+                <div class="finance-card fc-gas"><h3>🧾 Gastos Operativos</h3><div class="amount" id="finGastos">0.00 $</div><div class="sub" id="finGastosBs">0 Bs</div></div>
+                <div class="finance-card fc-gan" id="finGananciaCard"><h3>📈 Ganancia Real</h3><div class="amount" id="finGanancia">0.00 $</div><div class="sub" id="finGananciaBs">0 Bs</div></div>
             </div>
+            
+            <div class="grid-cards" style="margin-top:20px;">
+                <div class="finance-card" style="background: linear-gradient(135deg, #00B4D8, #0077B6);">
+                    <h3>📦 Valor del Inventario</h3>
+                    <div class="amount" id="finValorInventario">0.00 $</div>
+                    <div class="sub">Basado en costo unitario</div>
+                </div>
+                <div class="finance-card" style="background: linear-gradient(135deg, #8B1C8F, #E6399B);">
+                    <h3>📊 Margen Bruto (Ventas)</h3>
+                    <div class="amount" id="finMargenBruto">0.00 $</div>
+                    <div class="sub">Ganancia de lo vendido</div>
+                </div>
+            </div>
+
             <div class="filters" style="justify-content:center; background: white; border: none; box-shadow: var(--shadow);">
                 <button class="filter-btn active" data-fsede="" onclick="cambiarFiltroSedeFin('')">Todas las sedes</button>
                 <button class="filter-btn" data-fsede="Sede 1" onclick="cambiarFiltroSedeFin('Sede 1')">Sede 1</button>
@@ -448,6 +458,54 @@
                 <div class="form-row">
                     <div class="form-group"><label>Tasa actual (Bs/USD)</label><input type="number" id="tasaCambioInput" step="0.01" value="940" oninput="guardarTasaCambio()" min="0"></div>
                     <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-info btn-block" onclick="actualizarFinanzas()">🔄 Recalcular</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIERRE DE CAJA -->
+        <div id="cierre" class="tab-content">
+            <div class="card">
+                <h2>💵 Cierre de Caja Diario</h2>
+                <div class="alert alert-info">Ingresa el dinero físico (efectivo) que tienes en este momento en caja para compararlo con lo que el sistema registró como pago de contado hoy.</div>
+                
+                <div class="grid-cards" style="grid-template-columns: 1fr 1fr;">
+                    <div style="background:#E3F7FC; padding:20px; border-radius:15px; border:2px solid var(--accent); text-align:center;">
+                        <h3 style="font-size:14px; color:var(--accent-dark); text-transform:uppercase; margin-bottom:10px;">Ventas de Contado Hoy</h3>
+                        <div style="font-size:28px; font-weight:700; color:var(--accent-dark);" id="cierreEsperadoUsd">0.00 $</div>
+                        <div style="font-size:16px; font-weight:600; color:var(--accent-dark); opacity:0.8;" id="cierreEsperadoBs">0.00 Bs</div>
+                    </div>
+                    <div style="background:#FFF0F7; padding:20px; border-radius:15px; border:2px solid var(--primary-light); text-align:center;">
+                        <h3 style="font-size:14px; color:var(--primary); text-transform:uppercase; margin-bottom:10px;">Deudas por Cobrar Hoy</h3>
+                        <div style="font-size:28px; font-weight:700; color:var(--primary);" id="cierreDeudasHoy">0.00 $</div>
+                        <div style="font-size:16px; font-weight:600; color:var(--primary); opacity:0.8;">A crédito</div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-top:20px; background:#FAF5F9; padding:20px; border-radius:15px; border:1px dashed var(--border);">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Efectivo Físico en Dólares ($)</label>
+                        <input type="number" id="cierreFisicoUsd" step="0.01" placeholder="0.00" oninput="calcularDiferenciaCaja()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Efectivo Físico en Bolívares (Bs)</label>
+                        <input type="number" id="cierreFisicoBs" step="0.01" placeholder="0.00" oninput="calcularDiferenciaCaja()">
+                    </div>
+                </div>
+
+                <div id="resultadoCierre" style="margin-top:20px; text-align:center; padding:20px; border-radius:15px; display:none;">
+                    <h3 style="font-size:16px; margin-bottom:10px;">Estado del Cuadre</h3>
+                    <div style="font-size:32px; font-weight:700;" id="diferenciaCajaMonto">0.00 $</div>
+                    <div style="font-size:14px; font-weight:600; margin-top:5px;" id="diferenciaCajaMsj"></div>
+                </div>
+
+                <button class="btn btn-primary btn-block" style="padding:18px; font-size:16px; margin-top:20px;" onclick="procesarCierreCaja()">💾 Guardar Reporte de Cierre</button>
+
+                <h3 style="margin-top:40px; margin-bottom:15px; color:var(--primary);">Historial de Cierres</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>Fecha/Hora</th><th>Usuario</th><th>Físico ($/Bs)</th><th>Diferencia ($)</th><th>Estado</th></tr></thead>
+                        <tbody id="tablaCierresCaja"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -517,13 +575,30 @@
         <!-- CONFIGURACIÓN -->
         <div id="configuracion" class="tab-content">
             <div class="card">
-                <h2>💵 Precios (Solo Admin)</h2>
+                <h2>💵 Precios y Costos (Solo Admin)</h2>
+                <p style="font-size:13px; color:var(--text-light); margin-bottom:15px;">Define el precio de venta sugerido y el costo unitario (para calcular margen de ganancia real).</p>
                 <div class="form-row-3">
-                    <div class="form-group"><label>Normal (1 cara) $</label><input type="number" id="precioNormal" step="0.01" value="8" min="0"></div>
-                    <div class="form-group"><label>DTF $</label><input type="number" id="precioDTF" step="0.01" value="10" min="0"></div>
-                    <div class="form-group"><label>Doble Cara $</label><input type="number" id="precioDobleCara" step="0.01" value="12" min="0"></div>
+                    <div class="form-group">
+                        <label>Precio Normal $</label>
+                        <input type="number" id="precioNormal" step="0.01" value="8" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio DTF $</label>
+                        <input type="number" id="precioDTF" step="0.01" value="10" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Doble Cara $</label>
+                        <input type="number" id="precioDobleCara" step="0.01" value="12" min="0">
+                    </div>
                 </div>
-                <button class="btn btn-primary" onclick="guardarPrecios()">💾 Guardar precios</button>
+                <div class="form-row-3">
+                    <div class="form-group" style="grid-column: 1 / -1; background: #E3F7FC; padding: 15px; border-radius: 12px; border: 1px solid #B2EBF2;">
+                        <label style="color: var(--accent-dark); font-size: 14px;">Costo Base Unitario (Costo de la franela vacía) $</label>
+                        <input type="number" id="costoUnitario" step="0.01" value="4" min="0" style="font-weight: 700; color: var(--accent-dark); font-size: 18px;">
+                        <p style="font-size:11px; margin-top:5px; color:var(--text-light);">Este costo se usa para calcular el valor de tu inventario y la ganancia bruta en Finanzas.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="guardarPrecios()">💾 Guardar Precios y Costos</button>
             </div>
             <div class="card">
                 <h2>🎨 Colores</h2>
@@ -571,10 +646,9 @@
 </div>
 <div id="toastContainer"></div>
 
-<!-- EL SCRIPT SE MANTIENE EXACTAMENTE IGUAL, NO HAY CAMBIOS EN LA LÓGICA -->
 <script type="module">
 // ============================================================
-// OMI COLORS — PRODUCCIÓN v5 (Lógica intacta)
+// OMI COLORS — v6 (Costos Unitarios + Cierre de Caja)
 // ============================================================
 
 import { initializeApp } from 'firebase/app';
@@ -598,9 +672,9 @@ let auth = null;
 let firebaseOnline = false;
 let syncActiva = false;
 let colaPendiente = [];
-const COLA_KEY = 'omiColors_cola_v5';
-const LOCALSTORAGE_KEY = 'omiColorsData_v5';
-const CARRITO_KEY = 'omiColors_carrito_v5';
+const COLA_KEY = 'omiColors_cola_v6';
+const LOCALSTORAGE_KEY = 'omiColorsData_v6';
+const CARRITO_KEY = 'omiColors_carrito_v6';
 
 const TALLAS = ['2','4','6','8','10','12','14','16','S','M','L','XL','1XL','2XL'];
 const COLORES_BASE = [
@@ -619,7 +693,7 @@ const ESTADO_POR_DEFECTO = {
         { usuario: 'Vendedor', pin: '0000', rol: 'vendedor', sede: 'Sede 2' }
     ],
     colores: [...COLORES_BASE],
-    precios: { normal: 8, dtf: 10, dobleCara: 12 },
+    precios: { normal: 8, dtf: 10, dobleCara: 12, costo: 4 }, // Costo unitario agregado
     stockMinimo: 5,
     tasaCambio: 940,
     inventario: {},
@@ -627,7 +701,8 @@ const ESTADO_POR_DEFECTO = {
     devoluciones: [],
     inversiones: [],
     gastos: [],
-    movimientos: []
+    movimientos: [],
+    cierres: [] // Nuevo array para cierres de caja
 };
 
 let state = JSON.parse(JSON.stringify(ESTADO_POR_DEFECTO));
@@ -818,7 +893,7 @@ async function iniciarSyncReal() {
             if (d.id === 'state') {
                 const data = d.data();
                 if (data.colores?.length) state.colores = data.colores;
-                if (data.precios) state.precios = data.precios;
+                if (data.precios) state.precios = { ...state.precios, ...data.precios };
                 if (typeof data.stockMinimo === 'number') state.stockMinimo = data.stockMinimo;
                 if (typeof data.tasaCambio === 'number') state.tasaCambio = data.tasaCambio;
                 if (data.usuarios?.length) state.usuarios = data.usuarios;
@@ -844,6 +919,8 @@ async function iniciarSyncReal() {
         state.devoluciones = devSnap.docs.map(d => ({ id: d.id, ...d.data() }));
         const mSnap = await getDocs(query(collection(db, 'movimientos'), orderBy('fecha', 'desc'), limit(300)));
         state.movimientos = mSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const cSnap = await getDocs(query(collection(db, 'cierres'), orderBy('fecha', 'desc'), limit(100)));
+        state.cierres = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
         guardarLocal(); refrescarTodoUI();
         actualizarSyncUI('online');
@@ -881,6 +958,11 @@ async function iniciarSyncReal() {
                 .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
             renderMovimientos();
         });
+        onSnapshot(collection(db, 'cierres'), snap => {
+            state.cierres = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+            renderCierresCaja();
+        });
 
         procesarCola();
     } catch (e) {
@@ -894,7 +976,7 @@ async function iniciarSyncReal() {
 function refrescarTodoUI() {
     try {
         renderVariantesVenta(); renderCarrito(); renderInventario(); renderVentasRecientes();
-        renderClientes(); renderFinanzas(); renderReposicion(); renderMovimientos();
+        renderClientes(); renderFinanzas(); renderReposicion(); renderMovimientos(); renderCierreCaja();
     } catch (e) { console.warn('refrescarTodoUI:', e); }
 }
 
@@ -914,9 +996,11 @@ function cargarLocal() {
             if (!Array.isArray(state.inversiones)) state.inversiones = [];
             if (!Array.isArray(state.gastos)) state.gastos = [];
             if (!Array.isArray(state.movimientos)) state.movimientos = [];
+            if (!Array.isArray(state.cierres)) state.cierres = [];
             if (!state.inventario || typeof state.inventario !== 'object') state.inventario = {};
             if (!Array.isArray(state.usuarios) || state.usuarios.length === 0) state.usuarios = JSON.parse(JSON.stringify(ESTADO_POR_DEFECTO.usuarios));
             if (!Array.isArray(state.colores) || state.colores.length === 0) state.colores = [...COLORES_BASE];
+            if (!state.precios.costo) state.precios.costo = 4;
             return true;
         }
     } catch (e) { console.warn('Error cargando local', e); }
@@ -1054,6 +1138,7 @@ function iniciarSesionApp() {
     renderFinanzas();
     renderReposicion();
     renderMovimientos();
+    renderCierreCaja();
     renderUsuarios();
     renderColoresConfig();
     renderPreciosConfig();
@@ -1825,9 +1910,34 @@ function renderFinanzas() {
     const filtrar = arr => filtroSedeFin ? arr.filter(x => x.sede === filtroSedeFin) : arr;
     const totalInv = filtrar(state.inversiones).reduce((s, i) => s + (i.monto || 0), 0);
     const totalGas = filtrar(state.gastos).reduce((s, g) => s + (g.monto || 0), 0);
+    
+    // Ingresos = solo pagados
     const ingresos = filtrar(state.ventas).filter(v => v.estado === 'Pagado').reduce((s, v) => s + (v.total || 0), 0);
     const ganancia = ingresos - totalInv - totalGas;
     const t = state.tasaCambio || 1;
+    
+    // Cálculo de Inventario y Margen Bruto
+    let unidadesTotales = 0;
+    const costoUnit = state.precios.costo || 4;
+    const sedesContar = filtroSedeFin ? [filtroSedeFin] : SEDES;
+    sedesContar.forEach(sede => {
+        TALLAS.forEach(talla => {
+            state.colores.forEach(c => {
+                unidadesTotales += obtenerStock(talla, c.nombre, sede);
+            });
+        });
+    });
+    
+    const valorInventario = unidadesTotales * costoUnit;
+    
+    // Margen Bruto (Ventas de contado * (precio - costo)).
+    let margenBruto = 0;
+    filtrar(state.ventas).filter(v => v.estado === 'Pagado').forEach(v => {
+        (v.items || []).forEach(i => {
+            margenBruto += (i.precio - costoUnit) * i.cantidad;
+        });
+    });
+
     if ($('finInversion')) {
         $('finInversion').textContent = fmt(totalInv) + ' $'; $('finInversionBs').textContent = fmtBs(totalInv * t);
         $('finIngresos').textContent = fmt(ingresos) + ' $'; $('finIngresosBs').textContent = fmtBs(ingresos * t);
@@ -1835,7 +1945,10 @@ function renderFinanzas() {
         $('finGanancia').textContent = (ganancia >= 0 ? '+' : '') + fmt(ganancia) + ' $'; $('finGananciaBs').textContent = fmtBs(ganancia * t);
         const card = $('finGananciaCard');
         card.className = 'finance-card ' + (ganancia >= 0 ? 'fc-gan' : 'fc-gan loss');
-        card.querySelector('h3').textContent = ganancia >= 0 ? '📈 Ganancia Neta' : '📉 Pérdida Neta';
+        card.querySelector('h3').textContent = ganancia >= 0 ? '📈 Ganancia Real' : '📉 Pérdida Real';
+        
+        if ($('finValorInventario')) $('finValorInventario').textContent = fmt(valorInventario) + ' $';
+        if ($('finMargenBruto')) $('finMargenBruto').textContent = fmt(margenBruto) + ' $';
     }
     const tInv = $('tablaInversiones');
     if (tInv) {
@@ -1888,6 +2001,139 @@ window.guardarTasaCambio = function () {
 };
 function renderTasaCambio() { if ($('tasaCambioInput')) $('tasaCambioInput').value = state.tasaCambio; }
 window.actualizarFinanzas = function () { renderFinanzas(); mostrarToast('Finanzas actualizadas', 'info'); };
+
+// ---------- Cierre de Caja ----------
+function renderCierreCaja() {
+    if (!usuarioActual) return;
+    const sede = usuarioActual.sede;
+    const hoyLocal = fechaLocalISO();
+    let esperadoUsd = 0;
+    let deudasHoy = 0;
+
+    state.ventas.forEach(v => {
+        if ((v.fechaLocal || (v.fecha || '').slice(0, 10)) === hoyLocal && v.sede === sede) {
+            if (v.estado === 'Pagado' && v.tipoPago === 'contado') esperadoUsd += v.total;
+            if (v.estado === 'Pendiente') deudasHoy += v.total;
+        }
+    });
+
+    if ($('cierreEsperadoUsd')) $('cierreEsperadoUsd').textContent = fmt(esperadoUsd) + ' $';
+    if ($('cierreEsperadoBs')) $('cierreEsperadoBs').textContent = fmtBs(esperadoUsd * state.tasaCambio);
+    if ($('cierreDeudasHoy')) $('cierreDeudasHoy').textContent = fmt(deudasHoy) + ' $';
+
+    const tbody = $('tablaCierresCaja');
+    if (tbody) {
+        const cierres = state.cierres.filter(c => c.sede === sede).sort((a,b) => (b.fecha||'').localeCompare(a.fecha||''));
+        if (cierres.length === 0) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#999;padding:20px;">No hay cierres registrados</td></tr>';
+        else {
+            tbody.innerHTML = cierres.map(c => {
+                const dif = c.diferenciaUsd || 0;
+                let badge = '<span class="badge badge-success">Cuadrado</span>';
+                if (dif < -0.01) badge = '<span class="badge badge-danger">Faltante</span>';
+                if (dif > 0.01) badge = '<span class="badge badge-warning">Sobrante</span>';
+                return `<tr>
+                    <td>${fechaHoraLocal(new Date(c.fecha))}</td>
+                    <td><strong>${esc(c.usuario)}</strong></td>
+                    <td>${fmt(c.fisicoUsd)}$ / ${fmt(c.fisicoBs)}Bs</td>
+                    <td style="color:${dif < -0.01 ? 'var(--danger)' : dif > 0.01 ? '#D4A017' : 'var(--success)'}; font-weight:700;">
+                        ${dif > 0 ? '+' : ''}${fmt(dif)}$
+                    </td>
+                    <td>${badge}</td>
+                </tr>`;
+            }).join('');
+        }
+    }
+}
+
+window.calcularDiferenciaCaja = function() {
+    const usd = parseFloat($('cierreFisicoUsd').value) || 0;
+    const bs = parseFloat($('cierreFisicoBs').value) || 0;
+    const tasa = state.tasaCambio || 1;
+    const totalUsd = usd + (bs / tasa);
+
+    let esperadoUsd = 0;
+    const hoyLocal = fechaLocalISO();
+    state.ventas.forEach(v => {
+        if ((v.fechaLocal || (v.fecha || '').slice(0, 10)) === hoyLocal && v.sede === usuarioActual.sede) {
+            if (v.estado === 'Pagado' && v.tipoPago === 'contado') esperadoUsd += v.total;
+        }
+    });
+
+    const dif = totalUsd - esperadoUsd;
+    const elRes = $('resultadoCierre');
+    const elMonto = $('diferenciaCajaMonto');
+    const elMsj = $('diferenciaCajaMsj');
+
+    if (usd === 0 && bs === 0) {
+        elRes.style.display = 'none';
+        return;
+    }
+
+    elRes.style.display = 'block';
+    if (Math.abs(dif) < 0.01) {
+        elRes.style.background = '#E0F9F3';
+        elMonto.style.color = 'var(--success)';
+        elMonto.textContent = '0.00 $';
+        elMsj.textContent = '¡Caja Cuadrada Perfectamente!';
+    } else if (dif < 0) {
+        elRes.style.background = '#FFF0F3';
+        elMonto.style.color = 'var(--danger)';
+        elMonto.textContent = fmt(dif) + ' $';
+        elMsj.textContent = 'Faltante en caja (Revisar)';
+    } else {
+        elRes.style.background = '#FFFBF0';
+        elMonto.style.color = '#D4A017';
+        elMonto.textContent = '+' + fmt(dif) + ' $';
+        elMsj.textContent = 'Sobrante en caja';
+    }
+};
+
+window.procesarCierreCaja = async function() {
+    const usd = parseFloat($('cierreFisicoUsd').value) || 0;
+    const bs = parseFloat($('cierreFisicoBs').value) || 0;
+    const tasa = state.tasaCambio || 1;
+    const totalUsd = usd + (bs / tasa);
+
+    let esperadoUsd = 0;
+    const hoyLocal = fechaLocalISO();
+    state.ventas.forEach(v => {
+        if ((v.fechaLocal || (v.fecha || '').slice(0, 10)) === hoyLocal && v.sede === usuarioActual.sede) {
+            if (v.estado === 'Pagado' && v.tipoPago === 'contado') esperadoUsd += v.total;
+        }
+    });
+
+    const dif = totalUsd - esperadoUsd;
+
+    if (!confirm('¿Guardar reporte de cierre de caja?')) return;
+
+    const cierre = {
+        id: genId(),
+        fecha: new Date().toISOString(),
+        fechaLocal: hoyLocal,
+        usuario: usuarioActual.usuario,
+        sede: usuarioActual.sede,
+        esperadoUsd: esperadoUsd,
+        fisicoUsd: usd,
+        fisicoBs: bs,
+        tasa: tasa,
+        diferenciaUsd: dif
+    };
+
+    state.cierres.push(cierre);
+    guardarLocal();
+    await dbSet('cierres', cierre.id, cierre);
+    await dbSet('movimientos', genId(), {
+        tipo: 'cierre', sede: usuarioActual.sede, usuario: usuarioActual.usuario,
+        detalle: `Cierre de caja: Físico $${fmt(usd)} + Bs${fmt(bs)} | Diferencia $${fmt(dif)}`, fecha: new Date().toISOString()
+    });
+
+    $('cierreFisicoUsd').value = '';
+    $('cierreFisicoBs').value = '';
+    $('resultadoCierre').style.display = 'none';
+    
+    renderCierreCaja();
+    mostrarToast('✅ Cierre de caja guardado exitosamente', 'success');
+};
 
 // ---------- Reposición ----------
 window.renderReposicion = function () {
@@ -2066,7 +2312,6 @@ function renderGraficos(ventas, pagadas) {
     Object.values(charts).forEach(c => { try { c.destroy(); } catch {} });
     charts = {};
     
-    // Configuración global de Chart.js para que sea más bonito
     Chart.defaults.font.family = "'Poppins', sans-serif";
     Chart.defaults.color = '#7A6890';
     
@@ -2179,6 +2424,7 @@ window.importarJSON = function (ev) {
                 for (const i of state.inversiones) await dbSet('inversiones', i.id, i);
                 for (const g of state.gastos) await dbSet('gastos', g.id, g);
                 for (const x of Object.values(state.inventario)) await dbSet('inventario', varianteDocId(x.talla, x.color), x);
+                for (const c of state.cierres) await dbSet('cierres', c.id, c);
                 location.reload();
             }, 500);
         } catch (err) { mostrarToast('Archivo inválido', 'error'); }
@@ -2192,15 +2438,16 @@ function renderPreciosConfig() {
     if ($('precioNormal')) $('precioNormal').value = state.precios.normal;
     if ($('precioDTF')) $('precioDTF').value = state.precios.dtf;
     if ($('precioDobleCara')) $('precioDobleCara').value = state.precios.dobleCara;
+    if ($('costoUnitario')) $('costoUnitario').value = state.precios.costo || 4;
 }
 
 window.guardarPrecios = async function () {
     if (usuarioActual.rol !== 'admin') { mostrarToast('Solo admin', 'error'); return; }
-    const n = parseFloat($('precioNormal').value), d = parseFloat($('precioDTF').value), dc = parseFloat($('precioDobleCara').value);
-    if (isNaN(n) || isNaN(d) || isNaN(dc) || n <= 0 || d <= 0 || dc <= 0) { mostrarToast('Precios inválidos', 'error'); return; }
-    state.precios = { normal: n, dtf: d, dobleCara: dc };
+    const n = parseFloat($('precioNormal').value), d = parseFloat($('precioDTF').value), dc = parseFloat($('precioDobleCara').value), c = parseFloat($('costoUnitario').value);
+    if (isNaN(n) || isNaN(d) || isNaN(dc) || isNaN(c) || n <= 0 || d <= 0 || dc <= 0 || c < 0) { mostrarToast('Datos inválidos', 'error'); return; }
+    state.precios = { normal: n, dtf: d, dobleCara: dc, costo: c };
     guardarLocal(); await dbGuardarConfig(); actualizarPrecioSugerido();
-    mostrarToast('Precios guardados', 'success');
+    mostrarToast('Precios y Costos guardados', 'success');
 };
 
 function renderColoresConfig() {
@@ -2354,6 +2601,7 @@ window.sincronizarAhora = async function () {
         for (const i of state.inversiones) await dbSet('inversiones', i.id, i);
         for (const g of state.gastos) await dbSet('gastos', g.id, g);
         for (const x of Object.values(state.inventario)) await dbSet('inventario', varianteDocId(x.talla, x.color), x);
+        for (const c of state.cierres) await dbSet('cierres', c.id, c);
         procesarCola();
         actualizarSyncUI('online');
         mostrarToast('Sincronizado ✅', 'success');
@@ -2370,7 +2618,7 @@ window.reiniciarSistema = function () {
             localStorage.removeItem(CARRITO_KEY);
             localStorage.removeItem(COLA_KEY);
             if (db) {
-                const cols = ['ventas', 'inventario', 'gastos', 'inversiones', 'devoluciones', 'movimientos', 'config'];
+                const cols = ['ventas', 'inventario', 'gastos', 'inversiones', 'devoluciones', 'movimientos', 'config', 'cierres'];
                 for (const col of cols) {
                     try {
                         const snap = await getDocs(collection(db, col));
@@ -2408,6 +2656,7 @@ document.querySelectorAll('.tab').forEach(tab => {
             case 'inventario': renderInventario(); break;
             case 'clientes': renderClientes(); break;
             case 'finanzas': renderFinanzas(); break;
+            case 'cierre': renderCierreCaja(); break;
             case 'estadisticas': renderEstadisticas(); break;
             case 'reposicion': renderReposicion(); break;
             case 'movimientos': renderMovimientos(); break;
@@ -2424,7 +2673,7 @@ if ('serviceWorker' in navigator) {
         self.addEventListener('activate', e => self.clients.claim());
         self.addEventListener('fetch', e => {
             if (e.request.method !== 'GET') return;
-            e.respondWith(caches.open('omi-v5').then(cache =>
+            e.respondWith(caches.open('omi-v6').then(cache =>
                 fetch(e.request).then(r => { cache.put(e.request, r.clone()); return r; }).catch(() => cache.match(e.request))
             ));
         });

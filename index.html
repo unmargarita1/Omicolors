@@ -26,40 +26,25 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary: #0B4F6C; /* Azul océano profundo */
-            --primary-dark: #093A50;
-            --primary-light: #12A19A; /* Turquesa */
-            --accent: #F4A261; /* Coral/Dorado */
-            --success: #2A9D8F; /* Verde/turquesa para éxito */
-            --danger: #E76F51; /* Coral para peligro */
-            --warning: #E9C46A; /* Dorado para advertencia */
-            --info: #264653; /* Azul grisáceo */
-            --bg: #F4F7F6; 
-            --card: #FFFFFF; 
-            --border: #E0E6E8; 
-            --text: #264653; 
-            --text-light: #6B7A8F;
+            --primary: #0B4F6C; --primary-dark: #093A50; --primary-light: #12A19A;
+            --accent: #F4A261; --success: #2A9D8F; --danger: #E76F51;
+            --warning: #E9C46A; --info: #264653; --bg: #F4F7F6; 
+            --card: #FFFFFF; --border: #E0E6E8; --text: #264653; --text-light: #6B7A8F;
         }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); overflow-x: hidden; }
         
+        /* PANTALLA DE CARGA */
+        #loadingScreen { position: fixed; inset: 0; z-index: 9999; background: var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+        .spinner { width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
         /* LOGIN */
-        #loginScreen { position: fixed; inset: 0; z-index: 5000; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        #loginScreen { position: fixed; inset: 0; z-index: 5000; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); display: none; align-items: center; justify-content: center; padding: 20px; }
         .login-card { background: white; padding: 40px 30px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%; max-width: 420px; text-align: center; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         .login-card img { max-width: 200px; margin-bottom: 15px; border-radius: 10px; }
         
-        /* NUEVO ESTILO DE LETRA PARA LOGIN */
-        .login-card h1 { 
-            font-family: 'Playball', cursive; 
-            font-size: 52px; 
-            background: linear-gradient(135deg, var(--primary-light), var(--accent)); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            margin-bottom: 5px; 
-            font-weight: normal;
-            letter-spacing: 1px;
-            line-height: 1.1;
-        }
+        .login-card h1 { font-family: 'Playball', cursive; font-size: 52px; background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; font-weight: normal; letter-spacing: 1px; line-height: 1.1; }
         
         .login-card .subtitle { color: var(--text-light); margin-bottom: 30px; font-size: 14px; }
         .login-card select, .login-card input { width: 100%; padding: 14px; margin-bottom: 15px; border: 2px solid var(--border); border-radius: 10px; font-size: 16px; text-align: center; transition: 0.3s; }
@@ -75,17 +60,7 @@
         .app-header { background: white; padding: 15px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; border-bottom: 4px solid var(--accent); }
         .app-header .brand { display: flex; align-items: center; gap: 15px; }
         .app-header .brand img { height: 50px; width: auto; border-radius: 8px; }
-        
-        /* NUEVO ESTILO DE LETRA PARA HEADER */
-        .app-header h1 { 
-            font-family: 'Playball', cursive; 
-            font-size: 34px; 
-            background: linear-gradient(135deg, var(--primary), var(--accent)); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            display: none; 
-            font-weight: normal;
-        }
+        .app-header h1 { font-family: 'Playball', cursive; font-size: 34px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: none; font-weight: normal; }
         
         .header-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .user-badge { display: flex; align-items: center; gap: 5px; background: #F0F8F7; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; color: var(--primary); }
@@ -253,6 +228,12 @@
     </style>
 </head>
 <body>
+<div id="loadingScreen">
+    <div class="spinner"></div>
+    <h2>Sincronizando con la nube...</h2>
+    <p style="margin-top:10px; font-size:14px; opacity:0.8;">Cargando tus datos de Omi Colors</p>
+</div>
+
 <div id="loginScreen">
     <div class="login-card">
         <img src="logo.jpg" alt="Omi Colors Logo" onerror="this.style.display='none'">
@@ -274,7 +255,7 @@
                 <h1>Omi Colors</h1>
             </div>
             <div class="header-info">
-                <span class="sync-status offline" id="syncStatus"><span class="dot offline"></span><span id="syncText">Desconectado</span></span>
+                <span class="sync-status offline" id="syncStatus"><span class="dot offline"></span><span id="syncText">Conectando</span></span>
                 <span class="sede-badge" id="sedeBadge">Sede 1</span>
                 <div class="user-badge"><span>👤 <span id="userName">—</span></span><span class="rol" id="userRole" style="font-size:10px; margin-left:5px;">—</span></div>
                 <button class="btn-logout" onclick="cerrarSesion()">Salir</button>
@@ -517,13 +498,12 @@
 
 <script type="module">
 // ============================================================
-// OMI COLORS - SISTEMA COMPLETO CON TIEMPO REAL
+// OMI COLORS - SISTEMA COMPLETO (PERSISTENCIA GARANTIZADA)
 // ============================================================
 
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, onSnapshot } from 'firebase/firestore';
 
-// NUEVAS CREDENCIALES DE FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyAZov5xzLCsM8GNaQ6vRJOuNCPxhpqmMk0",
   authDomain: "omicolors-c8736.firebaseapp.com",
@@ -535,22 +515,17 @@ const firebaseConfig = {
 
 let db = null;
 let firebaseOnline = false;
+let escuchandoFirebase = false;
+
 try {
     const app = initializeApp(firebaseConfig);
     db = getFirestore(app);
-    firebaseOnline = true;
-    setTimeout(() => actualizarSyncUI(true), 100);
 } catch (e) {
     console.warn('Firebase no disponible, modo local', e);
 }
 
-function actualizarSyncUI(online) {
-    const s = document.getElementById('syncStatus');
-    if (!s) return;
-    s.className = 'sync-status ' + (online ? 'online' : 'offline');
-    s.querySelector('.dot').className = 'dot ' + (online ? 'online' : 'offline');
-    document.getElementById('syncText').textContent = online ? 'En línea' : 'Local';
-}
+// Variable para evitar sobreescribir datos mientras se está guardando
+let guardandoEnFirebase = false;
 
 const TALLAS = ['2','4','6','8','10','12','14','16','S','M','L','XL','1XL','2XL'];
 const COLORES_BASE = [
@@ -564,7 +539,8 @@ const COLORES_BASE = [
 const SEDES = ['Sede 1', 'Sede 2'];
 const LOCALSTORAGE_KEY = 'omiColorsData_v1';
 
-let state = {
+// ESTADO INICIAL POR DEFECTO (Solo se usa si Firebase está totalmente vacío)
+const ESTADO_POR_DEFECTO = {
     usuarios: [
         { usuario: 'Yoletsy', pin: '1234', rol: 'admin', sede: 'Sede 1' },
         { usuario: 'Vendedor', pin: '0000', rol: 'vendedor', sede: 'Sede 2' }
@@ -580,6 +556,7 @@ let state = {
     gastos: []
 };
 
+let state = JSON.parse(JSON.stringify(ESTADO_POR_DEFECTO));
 let usuarioActual = null;
 let carrito = [];
 let sedeVistaInv = 'Sede 1';
@@ -608,56 +585,109 @@ function mostrarToast(msg, tipo = 'info') {
     }, 3800);
 }
 
-// Autoguardado Inteligente
-function guardarLocal() {
-    try { 
-        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state)); 
+function actualizarSyncUI(online, texto = null) {
+    const s = $('syncStatus');
+    if (!s) return;
+    s.className = 'sync-status ' + (online ? 'online' : 'offline');
+    s.querySelector('.dot').className = 'dot ' + (online ? 'online' : 'offline');
+    $('syncText').textContent = texto || (online ? 'En línea' : 'Local');
+}
+
+// ===== GUARDADO AUTOMÁTICO E INTELIGENTE =====
+function guardarDatos() {
+    try {
+        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state));
         
         if (db) {
-            clearTimeout(window._timerSync);
-            window._timerSync = setTimeout(async () => {
-                try {
-                    await setDoc(doc(db, 'omiColors', 'state'), state);
-                    actualizarSyncUI(true);
-                } catch (error) {
-                    console.warn('Error en autoguardado Firebase', error);
-                    actualizarSyncUI(false);
-                }
-            }, 2000);
+            actualizarSyncUI(true, 'Guardando...');
+            guardandoEnFirebase = true;
+            setDoc(doc(db, 'omiColors', 'state'), state).then(() => {
+                guardandoEnFirebase = false;
+                actualizarSyncUI(true, 'En línea');
+            }).catch(err => {
+                guardandoEnFirebase = false;
+                actualizarSyncUI(false, 'Error al guardar');
+                console.error(err);
+            });
         }
+    } catch (e) { console.warn('Error guardando local', e); }
+}
+
+// ===== ARRANQUE SEGURO (DESCARGA DE DATOS) =====
+async function inicializarApp() {
+    $('loadingScreen').style.display = 'flex';
+    $('loginScreen').style.display = 'none';
+    $('app').style.display = 'none';
+
+    // 1. Intentar cargar desde LocalStorage primero (modo offline rápido)
+    const localRaw = localStorage.getItem(LOCALSTORAGE_KEY);
+    if (localRaw) {
+        try {
+            const localData = JSON.parse(localRaw);
+            state = { ...state, ...localData };
+        } catch (e) { console.warn('Error leyendo local', e); }
     }
-    catch (e) { console.warn('Error guardando local', e); }
-}
 
-function cargarLocal() {
-    try {
-        const raw = localStorage.getItem(LOCALSTORAGE_KEY);
-        if (!raw) return false;
-        const data = JSON.parse(raw);
-        if (data && typeof data === 'object') {
-            state = { ...state, ...data };
-            if (!state.inventario) state.inventario = {};
-            if (!state.ventas) state.ventas = [];
-            if (!state.devoluciones) state.devoluciones = [];
-            if (!state.inversiones) state.inversiones = [];
-            if (!state.gastos) state.gastos = [];
-            if (!state.usuarios || state.usuarios.length === 0) {
-                state.usuarios = [
-                    { usuario: 'Yoletsy', pin: '1234', rol: 'admin', sede: 'Sede 1' },
-                    { usuario: 'Vendedor', pin: '0000', rol: 'vendedor', sede: 'Sede 2' }
-                ];
+    // 2. Si hay internet, descargar la verdad absoluta desde Firebase
+    if (db) {
+        try {
+            const docRef = doc(db, 'omiColors', 'state');
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                // Si existen datos en la nube, SOBREESCRIBEN a los locales
+                state = docSnap.data();
+                localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state));
+            } else {
+                // Si la nube está vacía (primer uso), subimos los datos por defecto
+                await setDoc(docRef, state);
             }
-            return true;
-        }
-    } catch (e) { console.warn('Error cargando local', e); }
-    return false;
-}
+            firebaseOnline = true;
+            actualizarSyncUI(true, 'En línea');
+            
+            // Activar escucha en tiempo real para otras laptops/teléfonos
+            activarEscuchaTiempoReal();
 
-function inicializar() {
-    cargarLocal();
+        } catch (e) {
+            console.error('Error descargando Firebase:', e);
+            firebaseOnline = false;
+            actualizarSyncUI(false, 'Modo Local');
+        }
+    } else {
+        actualizarSyncUI(false, 'Modo Local');
+    }
+
+    // 3. Ocultar pantalla de carga y mostrar login
+    $('loadingScreen').style.display = 'none';
+    $('loginScreen').style.display = 'flex';
     renderLoginUsuarios();
     llenarFiltrosRepo();
-    guardarLocal();
+}
+
+function activarEscuchaTiempoReal() {
+    if (!db || escuchandoFirebase) return;
+    escuchandoFirebase = true;
+    
+    onSnapshot(doc(db, "omiColors", "state"), (docSnap) => {
+        if (docSnap.exists() && !guardandoEnFirebase) {
+            const dataFirebase = docSnap.data();
+            if (JSON.stringify(dataFirebase) !== JSON.stringify(state)) {
+                state = dataFirebase;
+                localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state));
+                
+                if ($('app').style.display === 'block') {
+                    renderInventario();
+                    renderVentasRecientes();
+                    renderClientes();
+                    renderFinanzas();
+                    renderReposicion();
+                    renderVariantesVenta();
+                    if ($('estadisticas').classList.contains('active')) renderEstadisticas();
+                    mostrarToast('🔄 Datos actualizados desde otro dispositivo', 'info');
+                }
+            }
+        }
+    });
 }
 
 function renderLoginUsuarios() {
@@ -686,14 +716,11 @@ window.intentarLogin = function () {
     if (u.pin !== pin) { err.textContent = 'PIN incorrecto'; return; }
 
     usuarioActual = u;
-    iniciarApp();
+    iniciarSesionApp();
 };
 
-// Activar tecla Enter en el Login
 document.getElementById('loginPin').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        intentarLogin();
-    }
+    if (e.key === 'Enter') intentarLogin();
 });
 
 window.cerrarSesion = function () {
@@ -705,7 +732,7 @@ window.cerrarSesion = function () {
     $('loginError').textContent = '';
 };
 
-function iniciarApp() {
+function iniciarSesionApp() {
     $('loginScreen').style.display = 'none';
     $('app').style.display = 'block';
     $('userName').textContent = usuarioActual.usuario;
@@ -732,73 +759,24 @@ function iniciarApp() {
     renderPreciosConfig();
     renderTasaCambio();
     cargarStockMinimoInput();
-    actualizarSyncUI(firebaseOnline);
     mostrarToast(`¡Bienvenida ${usuarioActual.usuario}! 🎨`, 'success');
-
-    // 👇 CONEXIÓN EN TIEMPO REAL CON FIREBASE 👇
-    if (db) {
-        onSnapshot(doc(db, "omiColors", "state"), (docSnap) => {
-            if (docSnap.exists()) {
-                const dataFirebase = docSnap.data();
-                if (JSON.stringify(dataFirebase) !== JSON.stringify(state)) {
-                    state = dataFirebase;
-                    localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state));
-                    
-                    renderInventario();
-                    renderVentasRecientes();
-                    renderClientes();
-                    renderFinanzas();
-                    renderReposicion();
-                    renderVariantesVenta();
-                    if (document.getElementById('estadisticas').classList.contains('active')) {
-                        renderEstadisticas();
-                    }
-                    
-                    mostrarToast('🔄 Datos actualizados desde otro dispositivo', 'info');
-                }
-            }
-        }, (error) => {
-            console.warn("Error escuchando Firebase:", error);
-        });
-    }
-    // 👆 FIN DE LA CONEXIÓN EN TIEMPO REAL 👆
 }
 
 function llenarSelectTallasColores() {
-    const ft = $('filtroTallaVenta');
-    const fc = $('filtroColorVenta');
+    const ft = $('filtroTallaVenta'), fc = $('filtroColorVenta');
     ft.innerHTML = '<option value="">Todas</option>';
     fc.innerHTML = '<option value="">Todos</option>';
-    TALLAS.forEach(t => {
-        const o = document.createElement('option');
-        o.value = t; o.textContent = t;
-        ft.appendChild(o);
-    });
-    state.colores.forEach(c => {
-        const o = document.createElement('option');
-        o.value = c.nombre; o.textContent = c.nombre;
-        fc.appendChild(o);
-    });
+    TALLAS.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; ft.appendChild(o); });
+    state.colores.forEach(c => { const o = document.createElement('option'); o.value = c.nombre; o.textContent = c.nombre; fc.appendChild(o); });
 }
 
 function llenarFiltrosRepo() {
-    const ft = $('filtroRepoTalla');
-    const fc = $('filtroRepoColor');
+    const ft = $('filtroRepoTalla'), fc = $('filtroRepoColor');
     if (!ft || !fc) return;
-    
     ft.innerHTML = '<option value="">Todas las Tallas</option>';
-    TALLAS.forEach(t => {
-        const o = document.createElement('option');
-        o.value = t; o.textContent = 'Talla ' + t;
-        ft.appendChild(o);
-    });
-    
+    TALLAS.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = 'Talla ' + t; ft.appendChild(o); });
     fc.innerHTML = '<option value="">Todos los Colores</option>';
-    state.colores.forEach(c => {
-        const o = document.createElement('option');
-        o.value = c.nombre; o.textContent = c.nombre;
-        fc.appendChild(o);
-    });
+    state.colores.forEach(c => { const o = document.createElement('option'); o.value = c.nombre; o.textContent = c.nombre; fc.appendChild(o); });
 }
 
 function renderSedeSelector() {
@@ -826,7 +804,7 @@ function setStock(talla, color, sede, cantidad) {
     if (!state.inventario[k]) state.inventario[k] = { talla, color, sede1: 0, sede2: 0 };
     if (sede === 'Sede 1') state.inventario[k].sede1 = Math.max(0, cantidad);
     else state.inventario[k].sede2 = Math.max(0, cantidad);
-    guardarLocal();
+    guardarDatos();
 }
 
 window.renderInventario = function () {
@@ -836,9 +814,7 @@ window.renderInventario = function () {
     const coloresFiltrados = state.colores.filter(c => c.nombre.toLowerCase().includes(filtro));
 
     let html = '<thead><tr><th>Talla</th>';
-    coloresFiltrados.forEach(c => {
-        html += `<th><div class="color-col"><span class="swatch" style="background:${c.hex};"></span><span>${c.nombre}</span></div></th>`;
-    });
+    coloresFiltrados.forEach(c => { html += `<th><div class="color-col"><span class="swatch" style="background:${c.hex};"></span><span>${c.nombre}</span></div></th>`; });
     html += '<th>Total</th></tr></thead><tbody>';
 
     TALLAS.forEach(talla => {
@@ -870,9 +846,7 @@ window.renderInventario = function () {
 
 window.editarStockCelda = function (talla, color) {
     if (!usuarioActual) return;
-    if (usuarioActual.rol !== 'admin' && sedeVistaInv !== usuarioActual.sede) {
-        mostrarToast('No puedes editar el stock de otra sede', 'error'); return;
-    }
+    if (usuarioActual.rol !== 'admin' && sedeVistaInv !== usuarioActual.sede) { mostrarToast('No puedes editar el stock de otra sede', 'error'); return; }
     const actual = obtenerStock(talla, color, sedeVistaInv);
     abrirModal(`Stock ${talla} - ${color}`, `
         <div class="form-group"><label>Sede</label><input type="text" value="${sedeVistaInv}" readonly style="background:#F0F8F7;"></div>
@@ -888,15 +862,12 @@ window.guardarStockModal = function (talla, color, sede) {
     const val = parseInt($('modalStock').value);
     if (isNaN(val) || val < 0) { mostrarToast('Cantidad inválida', 'error'); return; }
     setStock(talla, color, sede, val);
-    cerrarModal();
-    renderInventario();
+    cerrarModal(); renderInventario();
     mostrarToast(`Stock actualizado: ${talla} ${color} → ${val}`, 'success');
 };
 
 window.cargarStockRapido = function () {
-    if (usuarioActual.rol !== 'admin' && sedeVistaInv !== usuarioActual.sede) {
-        mostrarToast('No puedes cargar stock en esta sede', 'error'); return;
-    }
+    if (usuarioActual.rol !== 'admin' && sedeVistaInv !== usuarioActual.sede) { mostrarToast('No puedes cargar stock en esta sede', 'error'); return; }
     let html = `<p style="font-size:13px;color:var(--text-light);margin-bottom:10px;">Ingresa las cantidades que llegaron.</p><div style="max-height:400px;overflow-y:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;"><tr><th style="padding:6px;background:#F0F8F7;color:var(--primary);">Talla</th>`;
     state.colores.forEach(c => { html += `<th style="padding:6px;background:#F0F8F7;color:var(--primary);">${c.nombre}</th>`; });
     html += '</tr>';
@@ -926,9 +897,7 @@ window.guardarStockRapido = function (sede) {
 window.renderVariantesVenta = function () {
     const grid = $('variantesGrid');
     if (!grid) return;
-    const filtroT = $('filtroTallaVenta').value;
-    const filtroC = $('filtroColorVenta').value;
-    const sede = usuarioActual.sede;
+    const filtroT = $('filtroTallaVenta').value, filtroC = $('filtroColorVenta').value, sede = usuarioActual.sede;
     grid.innerHTML = '';
     let alg = false;
     TALLAS.forEach(t => {
@@ -968,8 +937,7 @@ function agregarAlCarrito(talla, color, stockMax) {
 }
 
 window.cambiarCantidad = function (idx, delta) {
-    const item = carrito[idx];
-    const nueva = item.cantidad + delta;
+    const item = carrito[idx], nueva = item.cantidad + delta;
     if (nueva < 1) carrito.splice(idx, 1);
     else if (nueva > item.stockMax) { mostrarToast(`Máximo ${item.stockMax}`, 'warning'); return; }
     else item.cantidad = nueva;
@@ -1004,9 +972,7 @@ window.registrarVenta = function () {
     if (carrito.length === 0) { mostrarToast('Agrega productos', 'error'); return; }
     const cliente = $('ventaCliente').value.trim();
     if (!cliente) { mostrarToast('Ingresa el nombre del cliente', 'error'); return; }
-    const telefono = $('ventaTelefono').value.trim();
-    const tipoPago = $('ventaTipoPago').value;
-    const sede = usuarioActual.sede;
+    const telefono = $('ventaTelefono').value.trim(), tipoPago = $('ventaTipoPago').value, sede = usuarioActual.sede;
 
     for (const item of carrito) {
         const stockDisp = obtenerStock(item.talla, item.color, sede);
@@ -1019,14 +985,15 @@ window.registrarVenta = function () {
         total: carrito.reduce((s, i) => s + i.precio * i.cantidad, 0), tipoPago, estado: tipoPago === 'contado' ? 'Pagado' : 'Pendiente'
     };
 
-    carrito.forEach(item => { setStock(item.talla, item.color, sede, obtenerStock(item.talla, item.color, sede) - item.cantidad); });
+    carrito.forEach(item => { 
+        const actual = obtenerStock(item.talla, item.color, sede);
+        state.inventario[keyVariante(item.talla, item.color)][sede === 'Sede 1' ? 'sede1' : 'sede2'] = actual - item.cantidad;
+    });
     state.ventas.push(venta); 
     
-    guardarLocal();
-    sincronizarFirebase(); // Fuerza la sincronización inmediata
+    guardarDatos(); // Guarda local y Firebase automáticamente
 
     renderInventario(); renderVentasRecientes(); renderClientes(); renderFinanzas(); renderReposicion(); renderVariantesVenta();
-
     carrito = []; renderCarrito(); $('ventaCliente').value = ''; $('ventaTelefono').value = '';
     mostrarToast(`✅ Venta registrada: ${fmt(venta.total)}$`, 'success');
 };
@@ -1047,7 +1014,7 @@ function renderVentasRecientes() {
 window.marcarPagada = function (id) {
     const v = state.ventas.find(x => x.id === id);
     if (!v) return;
-    v.estado = 'Pagado'; guardarLocal(); renderVentasRecientes(); renderFinanzas();
+    v.estado = 'Pagado'; guardarDatos(); renderVentasRecientes(); renderFinanzas();
     mostrarToast('Venta pagada', 'success');
 };
 
@@ -1056,15 +1023,17 @@ window.eliminarVenta = function (id) {
     if (!confirm('¿Eliminar esta venta? Se repondrá el stock.')) return;
     const idx = state.ventas.findIndex(x => x.id === id);
     if (idx < 0) return;
-    state.ventas[idx].items.forEach(i => { setStock(i.talla, i.color, state.ventas[idx].sede, obtenerStock(i.talla, i.color, state.ventas[idx].sede) + i.cantidad); });
-    state.ventas.splice(idx, 1); guardarLocal();
+    state.ventas[idx].items.forEach(i => {
+        const actual = obtenerStock(i.talla, i.color, state.ventas[idx].sede);
+        state.inventario[keyVariante(i.talla, i.color)][state.ventas[idx].sede === 'Sede 1' ? 'sede1' : 'sede2'] = actual + i.cantidad;
+    });
+    state.ventas.splice(idx, 1); guardarDatos();
     renderVentasRecientes(); renderInventario(); renderFinanzas(); renderReposicion(); renderClientes();
     mostrarToast('Venta eliminada', 'success');
 };
 
 window.buscarVentasDevolucion = function () {
-    const q = $('buscarVentaDevolucion').value.toLowerCase().trim();
-    const desde = $('devFechaDesde').value, hasta = $('devFechaHasta').value;
+    const q = $('buscarVentaDevolucion').value.toLowerCase().trim(), desde = $('devFechaDesde').value, hasta = $('devFechaHasta').value;
     const cont = $('resultadosDevolucion');
     let ventas = [...state.ventas].reverse();
     if (q) ventas = ventas.filter(v => v.cliente.toLowerCase().includes(q));
@@ -1097,12 +1066,15 @@ window.procesarDevolucion = function (ventaId) {
     const itemsSeleccionados = [];
     v.items.forEach((i, idx) => { if (document.getElementById('dev_' + idx)?.checked) itemsSeleccionados.push({ item: i, idx }); });
     if (itemsSeleccionados.length === 0) { mostrarToast('Selecciona un item', 'error'); return; }
-    itemsSeleccionados.forEach(({ item }) => { setStock(item.talla, item.color, v.sede, obtenerStock(item.talla, item.color, v.sede) + item.cantidad); });
+    itemsSeleccionados.forEach(({ item }) => {
+        const actual = obtenerStock(item.talla, item.color, v.sede);
+        state.inventario[keyVariante(item.talla, item.color)][v.sede === 'Sede 1' ? 'sede1' : 'sede2'] = actual + item.cantidad;
+    });
     state.devoluciones.push({ id: genId(), ventaId, fecha: new Date().toISOString(), tipo: $('tipoDevolucion').value, items: itemsSeleccionados.map(x => x.item), total: itemsSeleccionados.reduce((s, x) => s + x.item.subtotal, 0), usuario: usuarioActual.usuario });
     itemsSeleccionados.forEach(({ idx }) => { v.items[idx].cantidad = 0; });
     v.items = v.items.filter(i => i.cantidad > 0);
     if (v.items.length === 0) { v.estado = 'Devuelto'; v.total = 0; } else { v.total = v.items.reduce((s, i) => s + i.subtotal, 0); }
-    guardarLocal(); cerrarModal(); buscarVentasDevolucion(); renderVentasRecientes(); renderInventario(); renderFinanzas(); renderReposicion();
+    guardarDatos(); cerrarModal(); buscarVentasDevolucion(); renderVentasRecientes(); renderInventario(); renderFinanzas(); renderReposicion();
     mostrarToast(`Devolución procesada`, 'success');
 };
 
@@ -1133,7 +1105,7 @@ window.registrarInversion = function () {
     const desc = $('invDesc').value.trim(), monto = parseFloat($('invMonto').value), sede = $('invSede').value;
     if (!desc || !monto || monto <= 0) { mostrarToast('Datos inválidos', 'error'); return; }
     state.inversiones.push({ id: genId(), fecha: hoy(), desc, monto, sede });
-    guardarLocal(); $('invDesc').value = ''; $('invMonto').value = ''; renderFinanzas();
+    guardarDatos(); $('invDesc').value = ''; $('invMonto').value = ''; renderFinanzas();
     mostrarToast(`Inversión registrada: ${fmt(monto)}$`, 'success');
 };
 
@@ -1141,14 +1113,14 @@ window.registrarGasto = function () {
     const desc = $('gasDesc').value.trim(), monto = parseFloat($('gasMonto').value), cat = $('gasCategoria').value;
     if (!desc || !monto || monto <= 0) { mostrarToast('Datos inválidos', 'error'); return; }
     state.gastos.push({ id: genId(), fecha: hoy(), desc, monto, categoria: cat });
-    guardarLocal(); $('gasDesc').value = ''; $('gasMonto').value = ''; renderFinanzas();
+    guardarDatos(); $('gasDesc').value = ''; $('gasMonto').value = ''; renderFinanzas();
     mostrarToast(`Gasto registrado: ${fmt(monto)}$`, 'success');
 };
 
-window.eliminarInversion = function (id) { if (confirm('¿Eliminar?')) { state.inversiones = state.inversiones.filter(i => i.id !== id); guardarLocal(); renderFinanzas(); } };
-window.eliminarGasto = function (id) { if (confirm('¿Eliminar?')) { state.gastos = state.gastos.filter(i => i.id !== id); guardarLocal(); renderFinanzas(); } };
+window.eliminarInversion = function (id) { if (confirm('¿Eliminar?')) { state.inversiones = state.inversiones.filter(i => i.id !== id); guardarDatos(); renderFinanzas(); } };
+window.eliminarGasto = function (id) { if (confirm('¿Eliminar?')) { state.gastos = state.gastos.filter(i => i.id !== id); guardarDatos(); renderFinanzas(); } };
 
-window.guardarTasaCambio = function () { const v = parseFloat($('tasaCambioInput').value); if (v > 0) { state.tasaCambio = v; guardarLocal(); renderFinanzas(); } };
+window.guardarTasaCambio = function () { const v = parseFloat($('tasaCambioInput').value); if (v > 0) { state.tasaCambio = v; guardarDatos(); renderFinanzas(); } };
 function renderTasaCambio() { if ($('tasaCambioInput')) $('tasaCambioInput').value = state.tasaCambio; }
 window.actualizarFinanzas = function () { renderFinanzas(); mostrarToast('Finanzas actualizadas', 'info'); };
 
@@ -1180,31 +1152,20 @@ function renderFinanzas() {
 window.renderReposicion = function () {
     const tbody = $('tablaReposicion');
     if (!tbody) return;
-    
-    const fTalla = $('filtroRepoTalla')?.value || '';
-    const fColor = $('filtroRepoColor')?.value || '';
-    const fSede = $('filtroRepoSede')?.value || '';
+    const fTalla = $('filtroRepoTalla')?.value || '', fColor = $('filtroRepoColor')?.value || '', fSede = $('filtroRepoSede')?.value || '';
 
     const filas = [];
     TALLAS.forEach(t => {
         state.colores.forEach(c => {
             const s1 = obtenerStock(t, c.nombre, 'Sede 1'), s2 = obtenerStock(t, c.nombre, 'Sede 2');
-            
             if (s1 < state.stockMinimo) filas.push({ talla: t, color: c.nombre, sede: 'Sede 1', stock: s1, min: state.stockMinimo });
             if (s2 < state.stockMinimo) filas.push({ talla: t, color: c.nombre, sede: 'Sede 2', stock: s2, min: state.stockMinimo });
         });
     });
 
-    const filtradas = filas.filter(f => 
-        (!fTalla || f.talla === fTalla) && 
-        (!fColor || f.color === fColor) && 
-        (!fSede || f.sede === fSede)
-    );
+    const filtradas = filas.filter(f => (!fTalla || f.talla === fTalla) && (!fColor || f.color === fColor) && (!fSede || f.sede === fSede));
 
-    if (filtradas.length === 0) { 
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--success);padding:20px; font-weight:bold;">✅ Todo OK para estos filtros</td></tr>'; 
-        return; 
-    }
+    if (filtradas.length === 0) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--success);padding:20px; font-weight:bold;">✅ Todo OK para estos filtros</td></tr>'; return; }
     
     tbody.innerHTML = filtradas.map(f => `
         <tr>
@@ -1354,7 +1315,9 @@ window.guardarPrecios = function () {
     if (usuarioActual.rol !== 'admin') { mostrarToast('Solo admin', 'error'); return; }
     const n = parseFloat($('precioNormal').value), d = parseFloat($('precioDTF').value), dc = parseFloat($('precioDobleCara').value);
     if (isNaN(n) || isNaN(d) || isNaN(dc) || n <= 0 || d <= 0 || dc <= 0) { mostrarToast('Precios inválidos', 'error'); return; }
-    state.precios = { normal: n, dtf: d, dobleCara: dc }; guardarLocal(); actualizarPrecioSugerido();
+    state.precios = { normal: n, dtf: d, dobleCara: dc }; 
+    guardarDatos(); 
+    actualizarPrecioSugerido();
     mostrarToast('Precios guardados', 'success');
 };
 
@@ -1377,7 +1340,7 @@ window.guardarNuevoColor = function () {
     const nombre = $('nuevoColorNombre').value.trim(), hex = $('nuevoColorHex').value;
     if (!nombre) { mostrarToast('Nombre requerido', 'error'); return; }
     if (state.colores.some(c => c.nombre.toLowerCase() === nombre.toLowerCase())) { mostrarToast('Ya existe', 'error'); return; }
-    state.colores.push({ nombre, hex, base: false }); guardarLocal(); cerrarModal(); renderColoresConfig(); llenarSelectTallasColores(); llenarFiltrosRepo(); renderInventario();
+    state.colores.push({ nombre, hex, base: false }); guardarDatos(); cerrarModal(); renderColoresConfig(); llenarSelectTallasColores(); llenarFiltrosRepo(); renderInventario();
     mostrarToast(`Color agregado: ${nombre}`, 'success');
 };
 
@@ -1386,7 +1349,7 @@ window.eliminarColor = function (idx) {
     if (!c || c.base) return;
     if (!confirm(`¿Eliminar "${c.nombre}"?`)) return;
     state.colores.splice(idx, 1); TALLAS.forEach(t => delete state.inventario[keyVariante(t, c.nombre)]);
-    guardarLocal(); renderColoresConfig(); llenarSelectTallasColores(); llenarFiltrosRepo(); renderInventario();
+    guardarDatos(); renderColoresConfig(); llenarSelectTallasColores(); llenarFiltrosRepo(); renderInventario();
     mostrarToast('Color eliminado', 'success');
 };
 
@@ -1405,7 +1368,7 @@ window.guardarNuevoUsuario = function () {
     const n = $('newUserNombre').value.trim(), p = $('newUserPin').value.trim(), r = $('newUserRol').value, s = $('newUserSede').value;
     if (!n || p.length !== 4) { mostrarToast('Datos inválidos', 'error'); return; }
     if (state.usuarios.some(u => u.usuario.toLowerCase() === n.toLowerCase())) { mostrarToast('Ya existe', 'error'); return; }
-    state.usuarios.push({ usuario: n, pin: p, rol: r, sede: s }); guardarLocal(); cerrarModal(); renderUsuarios(); renderLoginUsuarios();
+    state.usuarios.push({ usuario: n, pin: p, rol: r, sede: s }); guardarDatos(); cerrarModal(); renderUsuarios(); renderLoginUsuarios();
     mostrarToast(`Usuario ${n} creado`, 'success');
 };
 
@@ -1414,21 +1377,21 @@ window.resetPin = function (idx) {
     const u = state.usuarios[idx];
     const nuevo = prompt(`Nuevo PIN para ${u.usuario}:`);
     if (nuevo === null || !/^\d{4}$/.test(nuevo)) { mostrarToast('PIN inválido', 'error'); return; }
-    u.pin = nuevo; guardarLocal(); mostrarToast('PIN actualizado', 'success');
+    u.pin = nuevo; guardarDatos(); mostrarToast('PIN actualizado', 'success');
 };
 
 window.eliminarUsuario = function (idx) {
     if (usuarioActual.rol !== 'admin') return;
     const u = state.usuarios[idx];
     if (!confirm(`¿Eliminar usuario ${u.usuario}?`)) return;
-    state.usuarios.splice(idx, 1); guardarLocal(); renderUsuarios(); renderLoginUsuarios();
+    state.usuarios.splice(idx, 1); guardarDatos(); renderUsuarios(); renderLoginUsuarios();
 };
 
 function cargarStockMinimoInput() { if ($('stockMinimoInput')) $('stockMinimoInput').value = state.stockMinimo; }
 window.guardarStockMinimo = function () {
     const v = parseInt($('stockMinimoInput').value);
     if (isNaN(v) || v < 0) { mostrarToast('Inválido', 'error'); return; }
-    state.stockMinimo = v; guardarLocal(); renderInventario(); renderReposicion();
+    state.stockMinimo = v; guardarDatos(); renderInventario(); renderReposicion();
     mostrarToast('Actualizado', 'success');
 };
 
@@ -1444,7 +1407,7 @@ window.importarJSON = function (ev) {
     reader.onload = e => {
         try {
             const data = JSON.parse(e.target.result);
-            if (confirm('¿Reemplazar datos?')) { state = data; guardarLocal(); location.reload(); }
+            if (confirm('¿Reemplazar datos?')) { state = data; guardarDatos(); location.reload(); }
         } catch (err) { mostrarToast('Archivo inválido', 'error'); }
     };
     reader.readAsText(file);
@@ -1507,7 +1470,8 @@ document.querySelectorAll('.tab').forEach(tab => {
     });
 });
 
-inicializar();
+// INICIAR LA APP DE FORMA SEGURA
+inicializarApp();
 
 window.intentarLogin = intentarLogin;
 window.cerrarSesion = cerrarSesion;

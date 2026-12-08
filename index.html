@@ -64,19 +64,140 @@
         .spinner { width: 60px; height: 60px; border: 4px solid rgba(255,255,255,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        #loginScreen { position: fixed; inset: 0; z-index: 5000; background: linear-gradient(135deg, #1A0B2E 0%, var(--primary-dark) 50%, var(--primary) 100%); display: none; align-items: center; justify-content: center; padding: 20px; }
-        .login-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 40px 30px; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(230, 57, 155, 0.3); width: 100%; max-width: 420px; text-align: center; animation: fadeIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid rgba(244, 194, 122, 0.3); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .login-card img { max-width: 220px; margin-bottom: 10px; border-radius: 50%; box-shadow: 0 0 20px rgba(0,180,216,0.4); }
-        .login-card h1 { font-size: 56px; background: linear-gradient(to right, var(--accent), var(--primary-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0px; letter-spacing: 1px; line-height: 1.1; }
-        .login-card .subtitle { color: var(--text-light); margin-bottom: 30px; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; }
-        .login-card select, .login-card input { width: 100%; padding: 15px; margin-bottom: 18px; border: 2px solid var(--border); border-radius: 12px; font-size: 15px; text-align: center; transition: 0.3s; font-family: 'Poppins', sans-serif; font-weight: 500; background: #FAFAFA; }
-        .login-card input { font-size: 24px; letter-spacing: 10px; font-weight: 700; color: var(--primary); }
-        .login-card input:focus, .login-card select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(230, 57, 155, 0.15); background: white; }
-        .btn-login { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif; box-shadow: 0 8px 20px rgba(230, 57, 155, 0.4); }
-        .btn-login:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(230, 57, 155, 0.5); }
-        .btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .login-error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 20px; font-weight: 600; }
+        /* LOGIN CORREGIDO PARA MÓVILES */
+        #loginScreen { 
+            position: fixed; 
+            inset: 0; 
+            z-index: 5000; 
+            background: linear-gradient(135deg, #1A0B2E 0%, var(--primary-dark) 50%, var(--primary) 100%); 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 15px; 
+            overflow-y: auto; 
+        }
+        
+        .login-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            padding: 35px 20px; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(230, 57, 155, 0.3); 
+            width: 100%; 
+            max-width: 400px; 
+            text-align: center; 
+            animation: fadeIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 2px solid rgba(244, 194, 122, 0.3); 
+            margin: auto; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(-20px) scale(0.95); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+        
+        .login-card img { 
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            margin: 0 auto 15px auto; 
+            border-radius: 50%; 
+            box-shadow: 0 0 20px rgba(0,180,216,0.4); 
+            display: block;
+        }
+        
+        .login-card h1 { 
+            font-size: 46px; 
+            background: linear-gradient(to right, var(--accent), var(--primary-light), var(--gold)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 0px; 
+            letter-spacing: 1px; 
+            line-height: 1.1; 
+        }
+        
+        .login-card .subtitle { 
+            color: var(--text-light); 
+            margin-bottom: 25px; 
+            font-size: 13px; 
+            font-weight: 500; 
+            letter-spacing: 0.5px; 
+        }
+        
+        .login-card select, .login-card input { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 15px; 
+            border: 2px solid var(--border); 
+            border-radius: 12px; 
+            font-size: 15px; 
+            text-align: center; 
+            transition: 0.3s; 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 500; 
+            background: #FAFAFA; 
+            box-sizing: border-box; 
+        }
+        
+        .login-card input { 
+            font-size: 24px; 
+            letter-spacing: 10px; 
+            font-weight: 700; 
+            color: var(--primary); 
+        }
+        
+        .login-card input:focus, .login-card select:focus { 
+            outline: none; 
+            border-color: var(--primary-light); 
+            box-shadow: 0 0 0 4px rgba(230, 57, 155, 0.15); 
+            background: white; 
+        }
+        
+        .btn-login { 
+            width: 100%; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 12px; 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light)); 
+            color: white; 
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            font-family: 'Poppins', sans-serif; 
+            box-shadow: 0 8px 20px rgba(230, 57, 155, 0.4); 
+        }
+        
+        .btn-login:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 12px 25px rgba(230, 57, 155, 0.5); 
+        }
+        
+        .btn-login:disabled { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            transform: none; 
+        }
+        
+        .login-error { 
+            color: var(--danger); 
+            font-size: 13px; 
+            margin-top: 10px; 
+            min-height: 20px; 
+            font-weight: 600; 
+        }
+
+        .pin-hint {
+            font-size: 12px; 
+            margin-top: 20px; 
+            color: var(--text-light); 
+            font-weight: 500;
+            width: 100%;
+            line-height: 1.4;
+        }
 
         #app { display: none; }
         .container { max-width: 1500px; margin: 0 auto; padding: 20px; }
@@ -293,7 +414,7 @@
         <input type="password" id="loginPin" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
         <button class="btn-login" id="btnLogin" onclick="intentarLogin()">Entrar al sistema</button>
         <div class="login-error" id="loginError"></div>
-        <div class="pin-hint" style="font-size:12px; margin-top:20px; color:var(--text-light); font-weight: 500;">Si olvidaste tu PIN, pide a <strong style="color:var(--primary);">Yoletsy</strong> que lo restablezca.</div>
+        <div class="pin-hint">Si olvidaste tu PIN, pide a <strong style="color:var(--primary);">Yoletsy</strong> que lo restablezca.</div>
     </div>
 </div>
 
@@ -693,7 +814,7 @@ const ESTADO_POR_DEFECTO = {
         { usuario: 'Vendedor', pin: '0000', rol: 'vendedor', sede: 'Sede 2' }
     ],
     colores: [...COLORES_BASE],
-    precios: { normal: 8, dtf: 10, dobleCara: 12, costo: 4 }, // Costo unitario agregado
+    precios: { normal: 8, dtf: 10, dobleCara: 12, costo: 4 },
     stockMinimo: 5,
     tasaCambio: 940,
     inventario: {},
@@ -702,7 +823,7 @@ const ESTADO_POR_DEFECTO = {
     inversiones: [],
     gastos: [],
     movimientos: [],
-    cierres: [] // Nuevo array para cierres de caja
+    cierres: []
 };
 
 let state = JSON.parse(JSON.stringify(ESTADO_POR_DEFECTO));
@@ -961,7 +1082,7 @@ async function iniciarSyncReal() {
         onSnapshot(collection(db, 'cierres'), snap => {
             state.cierres = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                 .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
-            renderCierresCaja();
+            renderCierreCaja();
         });
 
         procesarCola();
@@ -1911,12 +2032,10 @@ function renderFinanzas() {
     const totalInv = filtrar(state.inversiones).reduce((s, i) => s + (i.monto || 0), 0);
     const totalGas = filtrar(state.gastos).reduce((s, g) => s + (g.monto || 0), 0);
     
-    // Ingresos = solo pagados
     const ingresos = filtrar(state.ventas).filter(v => v.estado === 'Pagado').reduce((s, v) => s + (v.total || 0), 0);
     const ganancia = ingresos - totalInv - totalGas;
     const t = state.tasaCambio || 1;
     
-    // Cálculo de Inventario y Margen Bruto
     let unidadesTotales = 0;
     const costoUnit = state.precios.costo || 4;
     const sedesContar = filtroSedeFin ? [filtroSedeFin] : SEDES;
@@ -1930,7 +2049,6 @@ function renderFinanzas() {
     
     const valorInventario = unidadesTotales * costoUnit;
     
-    // Margen Bruto (Ventas de contado * (precio - costo)).
     let margenBruto = 0;
     filtrar(state.ventas).filter(v => v.estado === 'Pagado').forEach(v => {
         (v.items || []).forEach(i => {

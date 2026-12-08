@@ -490,11 +490,11 @@
 
 <script type="module">
 // ============================================================
-// OMI COLORS - SISTEMA COMPLETO
+// OMI COLORS - SISTEMA COMPLETO CON TIEMPO REAL
 // ============================================================
 
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc } from 'firebase/firestore';
+import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot } from 'firebase/firestore';
 
 // NUEVAS CREDENCIALES DE FIREBASE
 const firebaseConfig = {
@@ -581,8 +581,24 @@ function mostrarToast(msg, tipo = 'info') {
     }, 3800);
 }
 
+// Autoguardado Inteligente
 function guardarLocal() {
-    try { localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state)); }
+    try { 
+        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state)); 
+        
+        if (db) {
+            clearTimeout(window._timerSync);
+            window._timerSync = setTimeout(async () => {
+                try {
+                    await setDoc(doc(db, 'omiColors', 'state'), state);
+                    actualizarSyncUI(true);
+                } catch (error) {
+                    console.warn('Error en autoguardado Firebase', error);
+                    actualizarSyncUI(false);
+                }
+            }, 2000);
+        }
+    }
     catch (e) { console.warn('Error guardando local', e); }
 }
 
@@ -691,6 +707,34 @@ function iniciarApp() {
     cargarStockMinimoInput();
     actualizarSyncUI(firebaseOnline);
     mostrarToast(`¡Bienvenida ${usuarioActual.usuario}! 🎨`, 'success');
+
+    // 👇 CONEXIÓN EN TIEMPO REAL CON FIREBASE 👇
+    if (db) {
+        onSnapshot(doc(db, "omiColors", "state"), (docSnap) => {
+            if (docSnap.exists()) {
+                const dataFirebase = docSnap.data();
+                if (JSON.stringify(dataFirebase) !== JSON.stringify(state)) {
+                    state = dataFirebase;
+                    localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(state));
+                    
+                    renderInventario();
+                    renderVentasRecientes();
+                    renderClientes();
+                    renderFinanzas();
+                    renderReposicion();
+                    renderVariantesVenta();
+                    if (document.getElementById('estadisticas').classList.contains('active')) {
+                        renderEstadisticas();
+                    }
+                    
+                    mostrarToast('🔄 Datos actualizados desde otro dispositivo', 'info');
+                }
+            }
+        }, (error) => {
+            console.warn("Error escuchando Firebase:", error);
+        });
+    }
+    // 👆 FIN DE LA CONEXIÓN EN TIEMPO REAL 👆
 }
 
 function llenarSelectTallasColores() {
@@ -949,7 +993,11 @@ window.registrarVenta = function () {
     };
 
     carrito.forEach(item => { setStock(item.talla, item.color, sede, obtenerStock(item.talla, item.color, sede) - item.cantidad); });
-    state.ventas.push(venta); guardarLocal();
+    state.ventas.push(venta); 
+    
+    guardarLocal();
+    sincronizarFirebase(); // Fuerza la sincronización inmediata
+
     renderInventario(); renderVentasRecientes(); renderClientes(); renderFinanzas(); renderReposicion(); renderVariantesVenta();
 
     carrito = []; renderCarrito(); $('ventaCliente').value = ''; $('ventaTelefono').value = '';

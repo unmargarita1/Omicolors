@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎨 Omi Colors - Sistema de Inventario y Ventas</title>
     
+    <!-- Tipografía elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playball&display=swap" rel="stylesheet">
+    
     <!-- Firebase SDKs -->
     <script type="importmap">
     {
@@ -44,7 +47,20 @@
         .login-card { background: white; padding: 40px 30px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%; max-width: 420px; text-align: center; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         .login-card img { max-width: 200px; margin-bottom: 15px; border-radius: 10px; }
-        .login-card h1 { font-size: 32px; color: var(--primary); margin-bottom: 5px; font-weight: 800; letter-spacing: 1px; }
+        
+        /* NUEVO ESTILO DE LETRA PARA LOGIN */
+        .login-card h1 { 
+            font-family: 'Playball', cursive; 
+            font-size: 52px; 
+            background: linear-gradient(135deg, var(--primary-light), var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 5px; 
+            font-weight: normal;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+        
         .login-card .subtitle { color: var(--text-light); margin-bottom: 30px; font-size: 14px; }
         .login-card select, .login-card input { width: 100%; padding: 14px; margin-bottom: 15px; border: 2px solid var(--border); border-radius: 10px; font-size: 16px; text-align: center; transition: 0.3s; }
         .login-card input { font-size: 24px; letter-spacing: 8px; font-weight: bold; }
@@ -59,7 +75,18 @@
         .app-header { background: white; padding: 15px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; border-bottom: 4px solid var(--accent); }
         .app-header .brand { display: flex; align-items: center; gap: 15px; }
         .app-header .brand img { height: 50px; width: auto; border-radius: 8px; }
-        .app-header h1 { font-size: 22px; color: var(--primary); display: none; }
+        
+        /* NUEVO ESTILO DE LETRA PARA HEADER */
+        .app-header h1 { 
+            font-family: 'Playball', cursive; 
+            font-size: 34px; 
+            background: linear-gradient(135deg, var(--primary), var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            display: none; 
+            font-weight: normal;
+        }
+        
         .header-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .user-badge { display: flex; align-items: center; gap: 5px; background: #F0F8F7; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; color: var(--primary); }
         .sede-badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; background: var(--accent); color: #fff; }
@@ -229,7 +256,7 @@
 <div id="loginScreen">
     <div class="login-card">
         <img src="logo.jpg" alt="Omi Colors Logo" onerror="this.style.display='none'">
-        <h1>🎨 Omi Colors</h1>
+        <h1>Omi Colors</h1>
         <div class="subtitle">Sistema de Inventario y Ventas</div>
         <select id="loginUser"><option value="">— Selecciona tu usuario —</option></select>
         <input type="password" id="loginPin" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
@@ -244,7 +271,7 @@
         <div class="app-header">
             <div class="brand">
                 <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
-                <h1>🎨 Omi Colors</h1>
+                <h1>Omi Colors</h1>
             </div>
             <div class="header-info">
                 <span class="sync-status offline" id="syncStatus"><span class="dot offline"></span><span id="syncText">Desconectado</span></span>
